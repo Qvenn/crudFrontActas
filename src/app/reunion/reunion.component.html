@@ -1,0 +1,61 @@
+
+
+
+ <mat-card style="width: 70%; margin: 50px auto;">
+
+    <mat-card-header>
+        <mat-card-title><p>lista Actas</p></mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+   
+        <input matInput (keyup)="applyFilter($event)"  #input placeholder="filtro">
+       
+      <button mat-flat-button color="primary" (click)="agregarActa()"><mat-icon mat-list-icon>add</mat-icon>Nueva Acta</button> 
+
+        <table mat-table [dataSource]="dataSource"  class="mat-elevation-z2" style="margin-top:20px">
+
+            <!--- Note that these columns can be defined in any order.
+                  The actual rendered columns are set as a property on the row definition" -->
+          
+            <!-- Position Column -->
+             
+            
+            <ng-container matColumnDef="id">
+              <th mat-header-cell *matHeaderCellDef> id</th>
+              <td mat-cell *matCellDef="let element"> {{element.id}} </td>
+            </ng-container>
+          
+            <!-- Name Column -->
+            <ng-container matColumnDef="descripcion">
+              <th mat-header-cell *matHeaderCellDef> descripcion </th>
+              <td mat-cell *matCellDef="let element"> {{element.descripcion}} </td>
+            </ng-container>
+            
+            
+ 
+            <ng-container matColumnDef="correo">
+              <th mat-header-cell *matHeaderCellDef> correo </th>
+              <td mat-cell *matCellDef="let element"> {{element.correo}} </td>
+            </ng-container>
+            
+ 
+            <ng-container matColumnDef="accion">
+                <th mat-header-cell *matHeaderCellDef> </th>
+                <td mat-cell *matCellDef="let element">
+                    <button button color="primary" (click)="editarReunion(element)">
+                        <p>pdf</p>
+                      </button>
+                      <button mat-icon-button color="warn" (click)="eliminar(element)">
+                        <mat-icon>delete</mat-icon>
+                      </button>
+                </td>
+            </ng-container>
+
+          
+          
+            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+            <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+          </table>
+    </mat-card-content>
+    
+  </mat-card>

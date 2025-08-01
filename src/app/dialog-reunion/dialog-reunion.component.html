@@ -1,0 +1,38 @@
+
+<h2 mat-dialog-title>{{accion}} Acta</h2>
+<mat-dialog-content> 
+    <form [formGroup]="formReunion">
+        <div class="flex">
+            <mat-form-field>
+                <mat-label>descripcion: (Ingresar todo aqui)</mat-label>
+                <input matInput  formControlName="descripcion">
+              </mat-form-field>
+        </div>
+          
+        
+
+         <div class="flex">
+            <mat-form-field>
+                <mat-label>correo</mat-label>
+                <input matInput  formControlName="correo">
+              </mat-form-field>
+        </div> 
+        
+         
+              
+    </form>
+
+</mat-dialog-content> 
+ 
+ 
+<mat-dialog-actions  >
+  <h3>Porfavor unos 20 segundos despues de enviar pdf..</h3>
+    <button mat-raised-button mat-dialog-close color="warn">Volver</button> 
+  <button mat-flat-button 
+    color="primary"  
+    [disabled]="formReunion.invalid" 
+    (click)="agregarEditarReunion()"> 
+    {{accionBoton}}
+  </button>
+    
+  </mat-dialog-actions>
